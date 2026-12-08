@@ -30,7 +30,7 @@ jobs:
         run: |
           unzip -q zh-2048-share.zip -d site
           test -s site/index.html
-          test -s site/Build/zh-2048-web.wasm.bin
+          find site -type f \( -name '*.wasm' -o -name '*.wasm.bin' \) -size +0c -print -quit | grep -q .
           sed -i 's#<title>.*</title>#<title>zhslide-web</title>#' site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
